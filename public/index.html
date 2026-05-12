@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mascotas virtuales</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>Mascotas virtuales</h1>
+      <p class="subtitle">Gestiona tus mascotas desde el navegador</p>
+    </header>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <main class="layout">
+      <section class="panel panel--form" aria-labelledby="form-title">
+        <h2 id="form-title">Registrar mascota</h2>
+        <form id="pet-form" class="form" novalidate>
+          <label>
+            Nombre
+            <input type="text" name="name" required maxlength="80" autocomplete="off" />
+          </label>
+          <label>
+            Especie
+            <input type="text" name="species" required maxlength="60" autocomplete="off" />
+          </label>
+          <label>
+            Estado de ánimo
+            <select name="mood" required>
+              <option value="">Selecciona…</option>
+              <option value="Feliz">Feliz</option>
+              <option value="Tranquilo">Tranquilo</option>
+              <option value="Juguetón">Juguetón</option>
+              <option value="Cansado">Cansado</option>
+              <option value="Curioso">Curioso</option>
+            </select>
+          </label>
+          <label>
+            Edad (años)
+            <input type="number" name="age" min="0" max="200" step="1" required />
+          </label>
+          <label>
+            Notas <span class="label-hint">(opcional)</span>
+            <textarea name="notes" rows="3" maxlength="500" placeholder="Cuidados, juguetes favoritos…"></textarea>
+          </label>
+          <button type="submit" class="btn btn--primary">Guardar mascota</button>
+        </form>
+      </section>
+
+      <section class="panel panel--list" aria-labelledby="list-title">
+        <h2 id="list-title">Mis mascotas</h2>
+        <form id="filter-form" class="filters" aria-label="Filtros de lista">
+          <label class="filters__grow">
+            Buscar
+            <input
+              type="search"
+              name="search"
+              id="filter-search"
+              maxlength="120"
+              placeholder="Nombre, especie o notas…"
+              autocomplete="off"
+            />
+          </label>
+          <label>
+            Estado de ánimo
+            <select id="filter-mood" name="filterMood">
+              <option value="">Todos</option>
+              <option value="Feliz">Feliz</option>
+              <option value="Tranquilo">Tranquilo</option>
+              <option value="Juguetón">Juguetón</option>
+              <option value="Cansado">Cansado</option>
+              <option value="Curioso">Curioso</option>
+            </select>
+          </label>
+          <label>
+            Especie
+            <input
+              type="text"
+              id="filter-species"
+              maxlength="60"
+              placeholder="Ej. gato"
+              autocomplete="off"
+            />
+          </label>
+          <div class="filters__actions">
+            <button type="submit" class="btn btn--primary">Filtrar</button>
+            <button type="button" id="filter-clear" class="btn btn--ghost">Limpiar</button>
+          </div>
+        </form>
+        <p id="loading" class="loading">Cargando…</p>
+        <p id="empty" class="empty" hidden>No hay mascotas todavía. ¡Registra la primera!</p>
+        <ul id="pet-list" class="pet-list"></ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
